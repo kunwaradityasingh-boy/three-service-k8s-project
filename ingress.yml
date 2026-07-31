@@ -1,0 +1,35 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: three-services-ingress
+  namespace: three-services
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: nginx-service
+                port:
+                  number: 80
+
+          - path: /notes
+            pathType: Prefix
+            backend:
+              service:
+                name: notes-service
+                port:
+                  number: 8000
+
+          - path: /third
+            pathType: Prefix
+            backend:
+              service:
+                name: third-service
+                port:
+                  number: 5000

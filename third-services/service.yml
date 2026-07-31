@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: third-service
+spec:
+  selector:
+    app: third
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000
+  type: ClusterIP
