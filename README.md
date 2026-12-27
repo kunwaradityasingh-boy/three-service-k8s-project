@@ -1,5 +1,12 @@
 # Three Service Kubernetes Project
 
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![NGINX](https://img.shields.io/badge/NGINX_Ingress-009639?style=flat-square&logo=nginx&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
+![CI](https://github.com/kunwaradityasingh-boy/three-service-k8s-project/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/License-MIT-35D6F2?style=flat-square)
+
 A Kubernetes project demonstrating three independent services using Docker, Kubernetes Deployments, Services, Namespace, and NGINX Ingress Controller.
 
 ## Architecture

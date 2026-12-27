@@ -1,0 +1,38 @@
+name: Validate Kubernetes & Services
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Validate YAML manifests
+        run: |
+          python -c "
+          import pathlib, sys, yaml
+          files = list(pathlib.Path('.').rglob('*.yml')) + list(pathlib.Path('.').rglob('*.yaml'))
+          for f in files:
+              if '.github' in f.parts:
+                  continue
+              docs = list(yaml.safe_load_all(f.read_text(encoding='utf-8')))
+              print(f'OK: {f} ({len(docs)} doc(s))')
+          "
+
+      - name: Compile Python Flask services
+        run: python -m py_compile notes/app.py third-services/app.py
